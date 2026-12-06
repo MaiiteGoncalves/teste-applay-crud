@@ -72,6 +72,11 @@ if (!cpf || !nome || !celular || !email || !nascimento) {
     return;
   }
 
+if (!skillHtml && !skillCss && !skillJs && !skillBootstrap) {
+    alert("Por favor, selecione pelo menos uma habilidade.");
+    return;
+  }
+
   // Fazer validações aqui
 
   if (!/^\d{11}$/.test(cpf)) { 

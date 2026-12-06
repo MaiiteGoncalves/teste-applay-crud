@@ -52,9 +52,9 @@ function fecharModal() {
 
 function salvar() {
   let id = document.getElementById("id").value;
-  let cpf = document.getElementById("cpf").value;
+  let cpf = document.getElementById("cpf").value.replace(/\D/g, "");
   let nome = document.getElementById("nome").value;
-  let celular = document.getElementById("celular").value;
+  let celular = document.getElementById("celular").value.replace(/\D/g, "");
   let email = document.getElementById("email").value;
   let nascimento = document.getElementById("nascimento").value.split('-').reverse().join('/');
   let anoNasc = Number(nascimento.split("/")[2]);
@@ -227,6 +227,9 @@ listarCandidatos();
 
 //Trecho resposável pelo filtro da tabela
 $(document).ready(function () {
+  $("#cpf").mask("000.000.000-00");
+  $("#celular").mask("(00) 00000-0000");
+
   $("#search").on("keyup", function () {
     var value = $(this).val().toLowerCase();
     $("#candidatos tbody tr").filter(function () {

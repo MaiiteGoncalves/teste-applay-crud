@@ -4,6 +4,11 @@ let candidatos = [
   { id: "2", cpf: "42604610876", nome: "Nelson Santana", celular: "11957770782", email: "lvdias98@gmail.com", sexo: "Masculino", nascimento: "01/12/1998", skills: { html: true, css: true, js: true } },
 ];
 
+const candidatosSalvos = localStorage.getItem('candidatos');
+if (candidatosSalvos) {
+  candidatos = JSON.parse(candidatosSalvos);
+}
+
 function abrirModal(candidato) {
   if (candidato) {
     document.getElementById("id").value = candidato.id;
@@ -20,6 +25,7 @@ function abrirModal(candidato) {
     document.getElementById("skillHtml").checked = candidato.skills.html;
     document.getElementById("skillCss").checked = candidato.skills.css;
     document.getElementById("skillJs").checked = candidato.skills.js;
+    document.getElementById("skillBootstrap").checked = candidato.skills.bootstrap;
   }
 
   $('#candidatoModal').modal('show');
@@ -41,6 +47,7 @@ function fecharModal() {
   document.getElementById("skillHtml").checked = false;
   document.getElementById("skillCss").checked = false;
   document.getElementById("skillJs").checked = false;
+  document.getElementById("skillBootstrap").checked = false;
 }
 
 function salvar() {
@@ -50,16 +57,55 @@ function salvar() {
   let celular = document.getElementById("celular").value;
   let email = document.getElementById("email").value;
   let nascimento = document.getElementById("nascimento").value.split('-').reverse().join('/');
+  let anoNasc = Number(nascimento.split("/")[2]);
+  let idade = new Date().getFullYear() - anoNasc;
   let sexo = document.getElementById("sexoMasculino").checked;
   let skillHtml = document.getElementById("skillHtml").checked;
   let skillCss = document.getElementById("skillCss").checked;
   let skillJs = document.getElementById("skillJs").checked;
+  let skillBootstrap = document.getElementById("skillBootstrap").checked;
 
   // Fazer validações aqui
 
+if (!cpf || !nome || !celular || !email || !nascimento) {
+    alert("Por favor, preencha todos os campos obrigatórios.");
+    return;
+  }
+
   // Fazer validações aqui
 
-  let candidato = {
+  if (!/^\d{11}$/.test(cpf)) { 
+    alert("Por favor, informe um CPF válido.");
+    return;
+  }
+  if (nome.trim().split(" ").length < 2) {
+  alert("Por favor, digite o nome completo.");
+  return;
+}
+  if (!/^\d{11}$/.test(celular)) {
+    alert("Por favor, informe um número de celular válido ( 11 dígitos).");
+    return;
+  } 
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Por favor, informe um e-mail válido.");
+    return;
+  }
+  if (!/^\d{2}\/\d{2}\/\d{4}$/.test(nascimento)) {
+    alert("Por favor, informe uma data de nascimento válida (dd/mm/aaaa).");
+    return;
+  }
+
+  if (idade <= 16) {
+    alert("O candidato não pode se cadastrar, pois é menor de idade.");
+    return;
+  }
+
+  if (candidatos.some((c) => c.cpf === cpf && String(c.id) !== String(id))) {
+  alert("Já existe um candidato cadastrado com este CPF.");
+  return;
+}
+
+   let candidato = {
     id: id!=''?id:new Date().getTime(),
     cpf: cpf,
     nome: nome,
@@ -70,7 +116,8 @@ function salvar() {
     skills: {
       html: skillHtml,
       css: skillCss,
-      js: skillJs
+      js: skillJs,
+      bootstrap: skillBootstrap
     }
   };
 
@@ -88,7 +135,7 @@ function salvar() {
   }
 
   //salvar a lista de canditatos atualizada no local storage
-  
+  localStorage.setItem('candidatos', JSON.stringify(candidatos));
 
   fecharModal();
   listarCandidatos();
@@ -123,8 +170,15 @@ function listarCandidatos() {
     let botaoRemover = document.createElement("button");
     botaoRemover.innerHTML = 'Remover';
     botaoRemover.onclick = function () {
-      alert('Erro ao remover!');
-    }
+      const confirmou = confirm(`Deseja realmente tirar ${candidato.nome} desta lista?`);
+      if (!confirmou) {
+        return;
+      }
+
+        candidatos = candidatos.filter((c) => String(c.id) !== String(candidato.id));
+       localStorage.setItem('candidatos', JSON.stringify(candidatos));
+       listarCandidatos();
+    };
 
     let arrSkills = [];
     if(candidato.skills.html){
@@ -135,6 +189,9 @@ function listarCandidatos() {
     }
     if(candidato.skills.js){
       arrSkills.push('JS');
+    }
+    if(candidato.skills.bootstrap){
+      arrSkills.push('Bootstrap');
     }
 
     colunaCpf.appendChild(document.createTextNode(candidato.cpf));

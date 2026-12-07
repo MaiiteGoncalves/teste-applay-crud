@@ -9,6 +9,20 @@ if (candidatosSalvos) {
   candidatos = JSON.parse(candidatosSalvos);
 }
 
+function limparCamposModal() {
+  document.getElementById("id").value = "";
+  document.getElementById("cpf").value = "";
+  document.getElementById("nome").value = "";
+  document.getElementById("celular").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("sexoMasculino").checked = true;
+  document.getElementById("nascimento").value = "";
+  document.getElementById("skillHtml").checked = false;
+  document.getElementById("skillCss").checked = false;
+  document.getElementById("skillJs").checked = false;
+  document.getElementById("skillBootstrap").checked = false;
+}
+
 function abrirModal(candidato) {
   if (candidato) {
     document.getElementById("id").value = candidato.id;
@@ -26,6 +40,8 @@ function abrirModal(candidato) {
     document.getElementById("skillCss").checked = candidato.skills.css;
     document.getElementById("skillJs").checked = candidato.skills.js;
     document.getElementById("skillBootstrap").checked = candidato.skills.bootstrap;
+  }  else {
+    limparCamposModal();
   }
 
   $('#candidatoModal').modal('show');
@@ -237,5 +253,9 @@ $(document).ready(function () {
     $("#candidatos tbody tr").filter(function () {
       $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
     });
+  });
+
+  $("#candidatoModal").on("hidden.bs.modal", function () {
+    limparCamposModal();
   });
 });

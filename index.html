@@ -65,27 +65,37 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
+            <input type="hidden" id="id"/>
+
+            <!-- Linha 1 -->
+
             <div class="row mb-3">
-              <input type="hidden" id="id"/>
-              <div class="col">
-                <input type="text" class="form-control" id="cpf" placeholder="CPF"/>
-              </div>
-              <div class="col">
+              <div class="col-md-6">
                 <input type="text" class="form-control" id="nome" placeholder="Nome"/>
               </div>
-              <div class="col">
-                <input type="text" class="form-control" id="celular" placeholder="Celular"/>
-              </div>
-              <div class="col">
-                <input type="text" class="form-control" id="email" placeholder="E-mail"/> 
-              </div>
-              <div class="col">
-                <input type="date" class="form-control" id="nascimento" placeholder="Data Nascimento"/> 
+              <div class="col-md-6">
+                <input type="text" class="form-control" id="email" placeholder="E-mail"/>
               </div>
             </div>
 
+            <!-- Linha 2 -->
+
             <div class="row mb-3">
-              <div class="col">
+              <div class="col-md-4">
+                <input type="text" class="form-control" id="cpf" placeholder="CPF"/>
+              </div>
+              <div class="col-md-4">
+                <input type="text" class="form-control" id="celular" placeholder="Celular"/> 
+              </div>
+              <div class="col-md-4">
+                <input type="date" class="form-control" id="nascimento" placeholder="Data Nascimento"/> 
+              </div>
+            </div>
+            
+            <!-- Linha 3 -->
+
+            <div class="row mb-3">
+              <div class="col d-flex gap-4">
                 <div class="form-check">
                   <input class="form-check-input" type="radio" name="sexo" id="sexoMasculino" checked>
                   <label class="form-check-label" for="sexoMasculino">Masculino</label>
@@ -97,24 +107,31 @@
               </div>
             </div>
 
+            <!-- Linha 4 -->
+
             <div class="row">
               <div class="col">
-                <div class="form-check">
+                <div class="d-flex align-items-center gap-4 mb-2">
+                <div class="form-check mb-0">
                   <input class="form-check-input" type="checkbox" value="" id="skillHtml">
                   <label class="form-check-label" for="skillHtml">HTML</label>
                 </div>
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="checkbox" value="" id="skillBootstrap">
+                  <label class="form-check-label" for="skillBootstrap">Bootstrap</label>
+                  </div>
+                </div>
+
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" value="" id="skillJs">
+                  <label class="form-check-label" for="skillJs">JS</label>
+                </div>
+
                 <div class="form-check">
                   <input class="form-check-input" type="checkbox" value="" id="skillCss">
                   <label class="form-check-label" for="skillCss">CSS</label>
                 </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="" id="skillJs">
-                  <label class="form-check-label" for="skillJs">JS</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="" id="skillBootstrap">
-                  <label class="form-check-label" for="skillBootstrap">Bootstrap</label>
-                  </div>
+                
               </div>
             </div>
           </div>

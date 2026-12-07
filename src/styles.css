@@ -54,6 +54,32 @@ body {
   margin-left: 20px
 }
 
+#candidatoModal .modal-content {
+  background-color: #faa7a7;
+  border-radius: 15px;
+}
+
+#candidatoModal .btn-danger {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #bb2626;
+  font-weight: 600;
+}
+
+#candidatoModal .btn-danger:hover,
+#candidatoModal .btn-danger:focus {
+  background-color: #dd6060;
+  border-color: #dd6060;
+  color: #1f1f1f;
+}
+
+#candidatoModal .btn-secondary:hover,
+#candidatoModal .btn-secondary:focus {
+  background-color: #dd6060;
+  border-color: #dd6060;
+  color: #ffffff;
+}
+
 * {
   padding: 0;
   margin: 0;

@@ -165,7 +165,8 @@ function listarCandidatos() {
 
     // Funcionalidades botão editar
     let botaoEditar = document.createElement("button");
-    botaoEditar.innerHTML = 'Editar';
+    botaoEditar.className = "btn-editar";
+    botaoEditar.innerHTML = '<i class="fa-solid fa-pen-to-square"></i>';
     botaoEditar.onclick = function () {
       console.log('editar');
       abrirModal(candidato);
@@ -173,7 +174,8 @@ function listarCandidatos() {
 
     // Funcionalidades botão remover
     let botaoRemover = document.createElement("button");
-    botaoRemover.innerHTML = 'Remover';
+    botaoRemover.className = "btn-remover";
+    botaoRemover.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
     botaoRemover.onclick = function () {
       const confirmou = confirm(`Deseja realmente tirar ${candidato.nome} desta lista?`);
       if (!confirmou) {

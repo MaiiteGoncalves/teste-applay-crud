@@ -1,11 +1,64 @@
+body {
+  background-color: #9b0b0b;
+  color: #000000;
+}
+
+.titulo-candidatos {
+  text-align: center;
+  color: #201b1b;
+  margin-top: 20px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.main {
+  background-color: #faa7a7;
+  border-radius: 10px;
+  padding: 9px;
+  margin-top: 165px;
+  max-width: 10500px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.btn-novo-candidato {
+  background-color: #faf2f2;
+  color: #352005;
+  border: 1px solid #faf2f2;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 15px;
+  margin-left: 34px;
+}
+
+.btn-remover {
+  background-color: #faf2f2;
+  color: #352005;
+  border: 1px solid #faf2f2;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 16px;
+  line-height: 1;
+  margin-left: 20px
+}
+
+.btn-editar {
+  background-color: #faf2f2;
+  color: #352005;
+  border: 1px solid #faf2f2;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 16px;
+  line-height: 1;
+  margin-left: 20px
+}
+
 * {
   padding: 0;
   margin: 0;
 }
 
-.main {
-  
-}
 
 .main table {
   margin-top: 32px;

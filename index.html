@@ -10,6 +10,7 @@
 
     <!-- ESTILOS PRÓPRIOS -->
     <link rel="stylesheet" href="src/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
     <title>SISTEMA DE CADASTRO DE CANDIDATOS</title>
   </head>
@@ -18,7 +19,7 @@
     <div class="container">
       <div class="main">
 
-        <h3>Lista de candidatos</h3>
+        <h3 class="titulo-candidatos">Lista de candidatos</h3>
   
         <div class="row">
           <div class="col-10">
@@ -26,10 +27,11 @@
           </div>
   
           <div class="col-2">
-            <button type="button" class="btn btn-danger w-100" onclick="abrirModal()">Novo Candidato</button>
+            <button type="button" class="btn-novo-candidato w-70" onclick="abrirModal()"> <i class="fa-solid fa-user-plus"></i></button>
           </div>
         </div>
   
+        <div class="caixa-tabela">
         <table id="candidatos" class=" table table-striped w-100">
           <thead>
             <tr>
@@ -49,6 +51,7 @@
   
           </tbody>
         </table>
+      
       </div>
     </div>
 

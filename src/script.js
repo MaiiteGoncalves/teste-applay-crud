@@ -84,45 +84,45 @@ function salvar() {
   // Fazer validações aqui
 
 if (!cpf || !nome || !celular || !email || !nascimento) {
-    alert("Por favor, preencha todos os campos obrigatórios.");
+    alertaAviso("Por favor, preencha todos os campos obrigatórios.");
     return;
   }
 
 if (!skillHtml && !skillCss && !skillJs && !skillBootstrap) {
-    alert("Por favor, selecione pelo menos uma habilidade.");
+    alertaAviso("Por favor, selecione pelo menos uma habilidade.");
     return;
   }
 
   // Fazer validações aqui
 
   if (!/^\d{11}$/.test(cpf)) { 
-    alert("Por favor, informe um CPF válido.");
+    alertaAviso("Por favor, informe um CPF válido.");
     return;
   }
   if (nome.trim().split(" ").length < 2) {
-  alert("Por favor, digite o nome completo.");
+  alertaAviso("Por favor, digite o nome completo.");
   return;
 }
   if (!/^\d{11}$/.test(celular)) {
-    alert("Por favor, informe um número de celular válido ( 11 dígitos).");
+    alertaAviso("Por favor, informe um número de celular válido ( 11 dígitos).");
     return;
   } 
  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert("Por favor, informe um e-mail válido.");
+    alertaAviso("Por favor, informe um e-mail válido.");
     return;
   }
   if (!/^\d{2}\/\d{2}\/\d{4}$/.test(nascimento)) {
-    alert("Por favor, informe uma data de nascimento válida (dd/mm/aaaa).");
+    alertaAviso("Por favor, informe uma data de nascimento válida (dd/mm/aaaa).");
     return;
   }
 
   if (idade <= 16) {
-    alert("O candidato não pode se cadastrar, pois é menor de idade.");
+    alertaAviso("O candidato não pode se cadastrar, pois é menor de idade.");
     return;
   }
 
   if (candidatos.some((c) => c.cpf === cpf && String(c.id) !== String(id))) {
-  alert("Já existe um candidato cadastrado com este CPF.");
+  alertaAviso("Já existe um candidato cadastrado com este CPF.");
   return;
 }
 
@@ -162,6 +162,16 @@ if (!skillHtml && !skillCss && !skillJs && !skillBootstrap) {
   listarCandidatos();
 }
 
+function alertaAviso(mensagem) {
+  Swal.fire({
+    title: "Atenção",
+    text: mensagem,
+    icon: "warning",
+    confirmButtonColor: "#dd6060",
+    confirmButtonText: "OK"
+  });
+}
+
 function listarCandidatos() {
   let tabela = document.getElementById("table-body");
   tabela.innerHTML = '';
@@ -193,14 +203,29 @@ function listarCandidatos() {
     botaoRemover.className = "btn-remover";
     botaoRemover.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
     botaoRemover.onclick = function () {
-      const confirmou = confirm(`Deseja realmente tirar ${candidato.nome} desta lista?`);
-      if (!confirmou) {
-        return;
-      }
+     Swal.fire({
+        title: "Tem certeza?",
+        text: `Deseja realmente tirar ${candidato.nome} desta lista?`,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#dd6060",
+        cancelButtonColor: "#6c757d",
+        confirmButtonText: "Sim, remover!",
+        cancelButtonText: "Cancelar"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          candidatos = candidatos.filter((c) => String(c.id) !== String(candidato.id));
+          localStorage.setItem('candidatos', JSON.stringify(candidatos));
+          listarCandidatos();
 
-        candidatos = candidatos.filter((c) => String(c.id) !== String(candidato.id));
-       localStorage.setItem('candidatos', JSON.stringify(candidatos));
-       listarCandidatos();
+          Swal.fire({
+            title: "Removido!",
+            text: `${candidato.nome} foi removido desta lista.`,
+            icon: "success",
+            confirmButtonColor: "#dd6060"
+          });
+        }
+      });
     };
 
     let arrSkills = [];

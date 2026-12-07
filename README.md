@@ -1,27 +1,44 @@
-# Teste Applay
+# Teste Applay — Cadastro de Candidatos
 
-Parabéns, você foi selecionado(a) para a próxima fase. Nesta etapa, precisamos que você analise o App e implemente as tarefas que listamos abaixo e que consideramos essenciais. Novas funcionalidades são um grande diferencial.
+Aplicação web desenvolvida para cadastro, edição, consulta, filtragem e remoção de candidatos com validações, máscaras, alertas customizados e persistência em `localStorage`.
 
-## Tarefas
-  - Melhorar o layout com bootstrap (Ex: https://getbootstrap.com/)
-  - Adicionar máscara nos campos CPF e Celular (Ex: https://igorescobar.github.io/jQuery-Mask-Plugin/docs.html)
-  - Adicionar o checkbox para bootstap nas habilidades
-  - Validar formulário com JS
-    - O CPF deve ser válido e único
-    - Verificar se o nome está completo (Deve conter no mínimo nome e sobrenome)
-    - Verificar se o candidato tem mais de 16 anos de idade
-    - O candidato deve ter no mínimo uma habilidade
-    - Todos os campos são obrigatórios
-  - Persistência de dados (Ex: Armazenamento no local storage)
-  - Ajustar a funcionalidade de remover
-  - Subir o resultado final no seu GitHub (deixar público)
 
-## Diferenciais
-  - Utilizar ícones nos botões (Ex: https://fontawesome.com/)
-  - Utilizar alertas customizados (Ex: https://sweetalert2.github.io/)
-  - Utilizar estilos próprios
+## Funcionalidades Implementadas
+ - **Cadastro e Edição via Modal:** campos para Nome, E-mail, CPF, Celular, Data de Nascimento, Sexo (`Masculino` e `Feminino`) e Habilidades (`HTML`, `Bootstrap`, `JS` e `CSS`).
 
-## Layout de exemplo com bootstrap
-![alt text](https://github.com/lvdias98/teste-applay/blob/master/assets/lista.png)
-![alt text](https://github.com/lvdias98/teste-applay/blob/master/assets/modal.png)
+ - **Limpeza Automática do Modal:** reset dos campos ao abrir para um novo cadastro ou ao fechar o modal.
 
+ - **Validações:**
+
+  - Preenchimento de todos os campos obrigatórios
+  - CPF com 11 dígitos e único entre os candidatos cadastrados
+  - Nome completo (mínimo de nome e sobrenome)
+  - Celular válido (11 dígitos)
+  - E-mail válido
+  - Data de nascimento válida e idade maior que 16 anos
+  - Seleção de pelo menos uma habilidade
+
+ - **Máscaras:** formatação de CPF e Celular com jQuery Mask Plugin. 
+
+ - **Remoção e Alertas Customizados:** confirmação de exclusão e avisos com SweetAlert2.
+
+ - **Persistência:** dados salvos e carregados automaticamente no `localStorage`.
+
+
+## Tecnologias e Recursos
+- HTML5 e CSS3 (Bootstrap 5 + `styles.css`)
+- JavaScript e jQuery (+ jQuery Mask Plugin)
+- Font Awesome para ícones
+- SweetAlert2 para alertas e confirmações
+
+
+## Telas do Projeto
+![Tela 1](assets/tela1.png)
+![Tela 2](assets/tela2.png)
+![Tela 3](assets/tela3.png)
+![Tela 4](assets/tela4.png)
+![Tela 5](assets/tela5.png)
+
+## Como Executar
+1. Clone ou baixe o repositório.
+2. Abra o arquivo `index.html` no navegador (ou utilize o Live Server no VS Code).

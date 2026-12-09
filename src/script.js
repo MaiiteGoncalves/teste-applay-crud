@@ -9,6 +9,34 @@ if (candidatosSalvos) {
   candidatos = JSON.parse(candidatosSalvos);
 }
 
+function cpfValido(cpf) {
+  const digits = String(cpf).replace(/\D/g, "");
+
+  if (digits.length !== 11 || /^(\d)\1{10}$/.test(digits)) {
+    return false;
+  }
+
+  let soma = 0;
+  let resto;
+
+  for (let i = 1; i <= 9; i++) {
+    soma += parseInt(digits.substring(i - 1, i), 10) * (11 - i);
+  }
+  resto = (soma * 10) % 11;
+  if (resto === 10 || resto === 11) resto = 0;
+  if (resto !== parseInt(digits.substring(9, 10), 10)) return false;
+
+  soma = 0;
+  for (let i = 1; i <= 10; i++) {
+    soma += parseInt(digits.substring(i - 1, i), 10) * (12 - i);
+  }
+  resto = (soma * 10) % 11;
+  if (resto === 10 || resto === 11) resto = 0;
+  if (resto !== parseInt(digits.substring(10, 11), 10)) return false;
+
+  return true;
+}
+
 function limparCamposModal() {
   document.getElementById("id").value = "";
   document.getElementById("cpf").value = "";
@@ -95,7 +123,7 @@ if (!skillHtml && !skillCss && !skillJs && !skillBootstrap) {
 
   // Fazer validações aqui
 
-  if (!/^\d{11}$/.test(cpf)) { 
+  if (!cpfValido(cpf)) { 
     alertaAviso("Por favor, informe um CPF válido.");
     return;
   }
